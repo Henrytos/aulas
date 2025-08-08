@@ -1,0 +1,45 @@
+version: '2.4'
+
+services:
+  mysql_api_hello:
+    image: mysql:latest
+    container_name: mysql_api_hello
+    environment:
+      - MYSQL_ROOT_PASSWORD=admin   
+      - MYSQL_DATABASE=example   
+      - MYSQL_USER=admin   
+      - MYSQL_PASSWORD=admin
+    ports:
+      - 3333:3306
+    volumes:
+      - volume_mysql:/var/lib/mysql
+    networks:
+      - api_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  api_hello:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: api_hello
+    env_file: 
+      - .env
+    ports:
+      - 8080:8080
+    depends_on:
+      mysql_api_hello:
+        condition: service_healthy
+    networks:
+      - api_network
+
+volumes:
+  volume_mysql:
+    driver: local
+
+networks:
+  api_network:
+    driver: bridge

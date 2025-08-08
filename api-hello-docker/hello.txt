@@ -1,0 +1,11 @@
+ sudo docker run 
+    --name mysql_api_hello   
+    -e MYSQL_ROOT_PASSWORD=admin   
+    -e MYSQL_DATABASE=example   
+    -e MYSQL_USER=admin   
+    -e MYSQL_PASSWORD=admin   
+    -p 3333:3306 
+    --network minha-primeira-rede 
+    -v meu-volume-msyql:/var/lib/mysql  
+    -d 
+    mysql:latest
