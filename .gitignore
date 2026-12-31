@@ -9,3 +9,6 @@ todo-list-app/node_modules
 test/node_modules
 
 node_modules
+# variaveis de ambiente
+.env
+.env.dev
