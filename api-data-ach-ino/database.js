@@ -25,7 +25,7 @@ async function getStudent(id) {
             await mysql.createConnection({
                 host: '127.0.0.1', // localhost
                 user: 'henry',
-                password: 'sptech@2025',
+                password: 'sua_senha',
                 database: 'pi',
                 port: 3306
             })
