@@ -3,7 +3,7 @@ const mysql2 = require("mysql2")
 const configuracao = {
     host: "127.0.0.1",
     database: "example",
-    password: "sptech@2025",
+    password: "sua_senha",
     user: "henry",
 }
 
